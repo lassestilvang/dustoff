@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html[data-theme='dark'] {
+  --color-dark-950: 7 11 20;
+  --color-dark-900: 12 18 34;
+  --color-dark-800: 20 27 45;
+  --color-dark-750: 26 36 56;
+  --color-dark-700: 30 42 62;
+  --color-dark-600: 42 54 80;
+  --color-dark-500: 74 96 135;
+
+  --color-foreground-primary: 248 250 252;
+  --color-foreground-muted: 148 163 184;
+  --color-foreground-subtle: 100 116 139;
+
+  --color-bg-glow-warm: 251 191 36;
+  --color-bg-glow-cool: 59 130 246;
+  --grain-opacity: 0.03;
+}
+
+html[data-theme='light'] {
+  --color-dark-950: 220 227 236;
+  --color-dark-900: 235 241 248;
+  --color-dark-800: 246 249 252;
+  --color-dark-750: 230 237 246;
+  --color-dark-700: 198 210 224;
+  --color-dark-600: 147 167 192;
+  --color-dark-500: 95 116 145;
+
+  --color-foreground-primary: 17 24 39;
+  --color-foreground-muted: 71 85 105;
+  --color-foreground-subtle: 100 116 139;
+
+  --color-bg-glow-warm: 249 115 22;
+  --color-bg-glow-cool: 14 116 144;
+  --grain-opacity: 0.015;
+}
+
+body {
+  background-color: rgb(var(--color-dark-900));
+  background-image:
+    radial-gradient(
+      circle at 15% -5%,
+      rgb(var(--color-bg-glow-warm) / 0.2) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 100% 10%,
+      rgb(var(--color-bg-glow-cool) / 0.16) 0%,
+      transparent 38%
+    ),
+    linear-gradient(
+      160deg,
+      rgb(var(--color-dark-900)) 0%,
+      rgb(var(--color-dark-800)) 100%
+    );
+  color: rgb(var(--color-foreground-primary));
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-dark-800));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-dark-600));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-dark-500));
+}
+
+pre[class*='language-'],
+code[class*='language-'] {
+  background: transparent !important;
+  text-shadow: none !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+
+.prism-editor {
+  min-height: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.prism-editor textarea {
+  outline: none !important;
+  min-height: 100%;
+}
+
+html[data-theme='light'] .prism-editor,
+html[data-theme='light'] .prism-editor textarea {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='light'] .text-gray-200 {
+  color: #334155;
+}
+
+html[data-theme='light'] .text-gray-300 {
+  color: #475569;
+}
+
+html[data-theme='light'] .text-gray-400 {
+  color: #64748b;
+}
+
+html[data-theme='light'] .text-gray-500 {
+  color: #64748b;
+}
+
+html[data-theme='light'] .text-gray-600 {
+  color: #475569;
+}
+
+html[data-theme='light'] .hover\:text-gray-300:hover {
+  color: #334155;
+}
+
+html[data-theme='light'] .hover\:text-white:hover {
+  color: #111827;
+}
+
+.cascade-in > * {
+  opacity: 0;
+  animation: fadeUp 0.4s ease-out forwards;
+}
+
+.cascade-in > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.cascade-in > *:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+.cascade-in > *:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+.cascade-in > *:nth-child(4) {
+  animation-delay: 90ms;
+}
+
+.cascade-in > *:nth-child(5) {
+  animation-delay: 120ms;
+}
+
+.cascade-in > *:nth-child(6) {
+  animation-delay: 150ms;
+}
+
+.cascade-in > *:nth-child(7) {
+  animation-delay: 180ms;
+}
+
+.cascade-in > *:nth-child(8) {
+  animation-delay: 210ms;
+}
+
+.cascade-in > *:nth-child(9) {
+  animation-delay: 240ms;
+}
+
+.cascade-in > *:nth-child(10) {
+  animation-delay: 270ms;
+}
+
+.cascade-in > *:nth-child(n + 11) {
+  animation-delay: 300ms;
+}
+
+.terminal-cursor::after {
+  content: '▋';
+  animation: cursorBlink 1s step-end infinite;
+  color: #f59e0b;
+  margin-left: 2px;
+}
+
+.mode-slider {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes codeRainFall {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes codeRainScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
