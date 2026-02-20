@@ -213,17 +213,17 @@ const parsePersistedState = (
 ): RepoState => {
   const history = Array.isArray(payload.history)
     ? payload.history
-      .filter(
-        (entry): entry is MigrationHistoryEntry =>
-          Boolean(entry) &&
-          typeof entry.id === 'string' &&
-          typeof entry.timestamp === 'number' &&
-          typeof entry.repoUrl === 'string' &&
-          (entry.complexity === 'Low' ||
-            entry.complexity === 'Medium' ||
-            entry.complexity === 'High'),
-      )
-      .slice(-20)
+        .filter(
+          (entry): entry is MigrationHistoryEntry =>
+            Boolean(entry) &&
+            typeof entry.id === 'string' &&
+            typeof entry.timestamp === 'number' &&
+            typeof entry.repoUrl === 'string' &&
+            (entry.complexity === 'Low' ||
+              entry.complexity === 'Medium' ||
+              entry.complexity === 'High'),
+        )
+        .slice(-20)
     : fallback.history;
 
   return {
@@ -254,11 +254,11 @@ const parsePersistedState = (
         : fallback.activeTree,
     logs: Array.isArray(payload.logs)
       ? payload.logs
-        .map((entry) => ({
-          ...entry,
-          timestamp: new Date(entry.timestamp),
-        }))
-        .filter((entry) => !Number.isNaN(entry.timestamp.getTime()))
+          .map((entry) => ({
+            ...entry,
+            timestamp: new Date(entry.timestamp),
+          }))
+          .filter((entry) => !Number.isNaN(entry.timestamp.getTime()))
       : fallback.logs,
     analysis: payload.analysis || null,
     diagram: typeof payload.diagram === 'string' ? payload.diagram : null,
@@ -385,9 +385,9 @@ type RepoAction =
   | { type: 'set_playbook'; payload: MigrationPlaybook | null }
   | { type: 'set_playbook_notes'; payload: string }
   | {
-    type: 'set_clarification_answer';
-    payload: { questionId: string; answer: string };
-  }
+      type: 'set_clarification_answer';
+      payload: { questionId: string; answer: string };
+    }
   | { type: 'set_clarification_answers'; payload: Record<string, string> }
   | { type: 'set_cost_estimate'; payload: MigrationCostEstimate | null }
   | { type: 'set_history'; payload: MigrationHistoryEntry[] }
@@ -399,21 +399,21 @@ type RepoAction =
   | { type: 'set_config'; payload: MigrationConfig }
   | { type: 'add_log'; payload: LogEntry }
   | {
-    type: 'update_file_status';
-    payload: {
-      path: string;
-      status: FileNode['status'];
-      tree: 'source' | 'target';
-    };
-  }
+      type: 'update_file_status';
+      payload: {
+        path: string;
+        status: FileNode['status'];
+        tree: 'source' | 'target';
+      };
+    }
   | {
-    type: 'update_file_content';
-    payload: {
-      path: string;
-      content: string;
-      tree: 'source' | 'target';
+      type: 'update_file_content';
+      payload: {
+        path: string;
+        content: string;
+        tree: 'source' | 'target';
+      };
     };
-  };
 
 const updateTreeNode = (
   nodes: FileNode[],
