@@ -187,25 +187,25 @@ const normalizeRepoAnalysis = (
 ): RepoAnalysisResult => {
   const semanticFileMappings = Array.isArray(payload?.semanticFileMappings)
     ? payload.semanticFileMappings
-      .map((entry) => ({
-        sourcePath:
-          typeof entry?.sourcePath === 'string' ? entry.sourcePath : '',
-        targetPath:
-          typeof entry?.targetPath === 'string' ? entry.targetPath : '',
-        rationale:
-          typeof entry?.rationale === 'string' ? entry.rationale : '',
-        confidence:
-          typeof entry?.confidence === 'number'
-            ? Math.max(0, Math.min(1, entry.confidence))
-            : 0.5,
-      }))
-      .filter((entry) => entry.sourcePath && entry.targetPath)
+        .map((entry) => ({
+          sourcePath:
+            typeof entry?.sourcePath === 'string' ? entry.sourcePath : '',
+          targetPath:
+            typeof entry?.targetPath === 'string' ? entry.targetPath : '',
+          rationale:
+            typeof entry?.rationale === 'string' ? entry.rationale : '',
+          confidence:
+            typeof entry?.confidence === 'number'
+              ? Math.max(0, Math.min(1, entry.confidence))
+              : 0.5,
+        }))
+        .filter((entry) => entry.sourcePath && entry.targetPath)
     : [];
 
   const migrationNotes = Array.isArray(payload?.migrationNotes)
     ? payload!.migrationNotes.filter(
-      (item): item is string => typeof item === 'string',
-    )
+        (item): item is string => typeof item === 'string',
+      )
     : [];
 
   return {
@@ -215,38 +215,38 @@ const normalizeRepoAnalysis = (
         : 'Could not analyze repository structure automatically.',
     complexity:
       payload?.complexity === 'Low' ||
-        payload?.complexity === 'Medium' ||
-        payload?.complexity === 'High'
+      payload?.complexity === 'Medium' ||
+      payload?.complexity === 'High'
         ? payload.complexity
         : 'High',
     dependencies: Array.isArray(payload?.dependencies)
       ? payload!.dependencies.filter(
-        (item): item is string => typeof item === 'string',
-      )
+          (item): item is string => typeof item === 'string',
+        )
       : [],
     patterns: Array.isArray(payload?.patterns)
       ? payload!.patterns.filter(
-        (item): item is string => typeof item === 'string',
-      )
+          (item): item is string => typeof item === 'string',
+        )
       : [],
     risks: Array.isArray(payload?.risks)
       ? payload!.risks.filter(
-        (item): item is string => typeof item === 'string',
-      )
+          (item): item is string => typeof item === 'string',
+        )
       : ['API Error'],
     detectedFramework:
       typeof payload?.detectedFramework === 'string' &&
-        payload.detectedFramework.trim()
+      payload.detectedFramework.trim()
         ? payload.detectedFramework
         : 'Unknown',
     recommendedTarget:
       typeof payload?.recommendedTarget === 'string' &&
-        payload.recommendedTarget.trim()
+      payload.recommendedTarget.trim()
         ? payload.recommendedTarget
         : 'Next.js + TypeScript',
     architectureDescription:
       typeof payload?.architectureDescription === 'string' &&
-        payload.architectureDescription.trim()
+      payload.architectureDescription.trim()
         ? payload.architectureDescription
         : 'A generic software architecture diagram.',
     semanticFileMappings,
@@ -268,68 +268,68 @@ const normalizeMigrationPlaybook = (
 ): MigrationPlaybook => {
   const conversionHighlights = Array.isArray(payload?.conversionHighlights)
     ? payload!.conversionHighlights
-      .filter((item): item is string => typeof item === 'string')
-      .slice(0, 8)
+        .filter((item): item is string => typeof item === 'string')
+        .slice(0, 8)
     : [];
 
   const executionPlan = Array.isArray(payload?.executionPlan)
     ? payload!.executionPlan
-      .filter((item): item is string => typeof item === 'string')
-      .slice(0, 8)
+        .filter((item): item is string => typeof item === 'string')
+        .slice(0, 8)
     : [];
 
   const targetArtifacts = Array.isArray(payload?.targetArtifacts)
     ? payload!.targetArtifacts
-      .filter((item): item is string => typeof item === 'string')
-      .slice(0, 8)
+        .filter((item): item is string => typeof item === 'string')
+        .slice(0, 8)
     : [];
 
   const riskMitigations = Array.isArray(payload?.riskMitigations)
     ? payload!.riskMitigations
-      .filter((item): item is string => typeof item === 'string')
-      .slice(0, 8)
+        .filter((item): item is string => typeof item === 'string')
+        .slice(0, 8)
     : [];
 
   const questions = Array.isArray(payload?.questions)
     ? payload!.questions
-      .map((question, index) => {
-        const options = Array.isArray(question?.options)
-          ? question.options.filter(
-            (option): option is string => typeof option === 'string',
-          )
-          : [];
-        const recommendedOption =
-          typeof question?.recommendedOption === 'string' &&
+        .map((question, index) => {
+          const options = Array.isArray(question?.options)
+            ? question.options.filter(
+                (option): option is string => typeof option === 'string',
+              )
+            : [];
+          const recommendedOption =
+            typeof question?.recommendedOption === 'string' &&
             options.includes(question.recommendedOption)
-            ? question.recommendedOption
-            : options[0];
+              ? question.recommendedOption
+              : options[0];
 
-        return {
-          id: normalizePlaybookQuestionId(
-            typeof question?.id === 'string'
-              ? question.id
-              : typeof question?.title === 'string'
+          return {
+            id: normalizePlaybookQuestionId(
+              typeof question?.id === 'string'
+                ? question.id
+                : typeof question?.title === 'string'
+                  ? question.title
+                  : `question_${index + 1}`,
+              index,
+            ),
+            title:
+              typeof question?.title === 'string' && question.title.trim()
                 ? question.title
-                : `question_${index + 1}`,
-            index,
-          ),
-          title:
-            typeof question?.title === 'string' && question.title.trim()
-              ? question.title
-              : `Decision ${index + 1}`,
-          question:
-            typeof question?.question === 'string' && question.question.trim()
-              ? question.question
-              : 'Please review this migration decision.',
-          options,
-          recommendedOption,
-          rationale:
-            typeof question?.rationale === 'string' ? question.rationale : '',
-          required: question?.required !== false,
-        };
-      })
-      .filter((question) => question.options.length > 0)
-      .slice(0, 5)
+                : `Decision ${index + 1}`,
+            question:
+              typeof question?.question === 'string' && question.question.trim()
+                ? question.question
+                : 'Please review this migration decision.',
+            options,
+            recommendedOption,
+            rationale:
+              typeof question?.rationale === 'string' ? question.rationale : '',
+            required: question?.required !== false,
+          };
+        })
+        .filter((question) => question.options.length > 0)
+        .slice(0, 5)
     : [];
 
   return {
@@ -345,16 +345,16 @@ const normalizeMigrationPlaybook = (
       conversionHighlights.length > 0
         ? conversionHighlights
         : [
-          'Map legacy features to App Router pages and server-first patterns.',
-        ],
+            'Map legacy features to App Router pages and server-first patterns.',
+          ],
     executionPlan:
       executionPlan.length > 0
         ? executionPlan
         : [
-          'Validate scaffold and critical file mappings.',
-          'Generate target files with semantic source context.',
-          'Run multi-pass verification and apply safe fixes.',
-        ],
+            'Validate scaffold and critical file mappings.',
+            'Generate target files with semantic source context.',
+            'Run multi-pass verification and apply safe fixes.',
+          ],
     targetArtifacts:
       targetArtifacts.length > 0
         ? targetArtifacts
@@ -363,42 +363,42 @@ const normalizeMigrationPlaybook = (
       riskMitigations.length > 0
         ? riskMitigations
         : [
-          'Review auth/data flow decisions before generation.',
-          'Use post-generation verification for cross-file integrity.',
-        ],
+            'Review auth/data flow decisions before generation.',
+            'Use post-generation verification for cross-file integrity.',
+          ],
     questions:
       questions.length > 0
         ? questions
         : [
-          {
-            id: 'auth_strategy',
-            title: 'Authentication Migration',
-            question:
-              'If the legacy project has custom authentication, should migration keep it or move to NextAuth-compatible patterns?',
-            options: [
-              'Keep custom authentication behavior',
-              'Adopt NextAuth-compatible patterns',
-            ],
-            recommendedOption: 'Keep custom authentication behavior',
-            rationale:
-              'Preserving current auth semantics lowers regression risk for first migration pass.',
-            required: true,
-          },
-          {
-            id: 'data_fetching',
-            title: 'Data Fetching Strategy',
-            question:
-              'Should data-heavy routes default to server components with async fetches?',
-            options: [
-              'Yes, prefer server components',
-              'Keep client-driven fetching where possible',
-            ],
-            recommendedOption: 'Yes, prefer server components',
-            rationale:
-              'Server components are aligned with Next.js App Router defaults and reduce client bundle size.',
-            required: true,
-          },
-        ],
+            {
+              id: 'auth_strategy',
+              title: 'Authentication Migration',
+              question:
+                'If the legacy project has custom authentication, should migration keep it or move to NextAuth-compatible patterns?',
+              options: [
+                'Keep custom authentication behavior',
+                'Adopt NextAuth-compatible patterns',
+              ],
+              recommendedOption: 'Keep custom authentication behavior',
+              rationale:
+                'Preserving current auth semantics lowers regression risk for first migration pass.',
+              required: true,
+            },
+            {
+              id: 'data_fetching',
+              title: 'Data Fetching Strategy',
+              question:
+                'Should data-heavy routes default to server components with async fetches?',
+              options: [
+                'Yes, prefer server components',
+                'Keep client-driven fetching where possible',
+              ],
+              recommendedOption: 'Yes, prefer server components',
+              rationale:
+                'Server components are aligned with Next.js App Router defaults and reduce client bundle size.',
+              required: true,
+            },
+          ],
   };
 };
 
@@ -418,7 +418,7 @@ export const validateGeminiApiKey = async (
   if (
     validatedApiKeyCache &&
     Date.now() - validatedApiKeyCache.verifiedAt <
-    API_KEY_VALIDATION_CACHE_TTL_MS
+      API_KEY_VALIDATION_CACHE_TTL_MS
   ) {
     return;
   }
@@ -778,8 +778,48 @@ export const generateArchitectureDiagram = async (
     if (isAbortError(e)) {
       throw e;
     }
-    console.error('Image generation failed', e);
-    return '';
+    console.warn(
+      'Image generation with primary model failed, falling back to gemini-2.5-flash-image',
+      e,
+    );
+
+    try {
+      const fallbackResponse = await withRetry(
+        () =>
+          requestGemini(
+            'gemini-2.5-flash-image',
+            {
+              parts: [{ text: prompt }],
+            },
+            {
+              systemInstruction: ARCHITECTURE_DIAGRAM_SYSTEM_INSTRUCTION,
+              responseModalities: ['IMAGE'],
+              imageConfig: {
+                aspectRatio: '16:9',
+                imageSize: '1K',
+              },
+            },
+            options,
+          ),
+        { abortSignal },
+      );
+
+      for (const part of fallbackResponse.inlineData || []) {
+        if (part.mimeType && part.data) {
+          return `data:${part.mimeType};base64,${part.data}`;
+        }
+      }
+      return '';
+    } catch (fallbackError) {
+      if (isAbortError(fallbackError)) {
+        throw fallbackError;
+      }
+      console.error(
+        'Image generation with fallback model failed',
+        fallbackError,
+      );
+      return '';
+    }
   }
 };
 
@@ -861,8 +901,8 @@ export const verifyCode = async (
       passed: Boolean(result.passed),
       issues: Array.isArray(result.issues)
         ? result.issues.filter(
-          (item): item is string => typeof item === 'string',
-        )
+            (item): item is string => typeof item === 'string',
+          )
         : [],
       fixedCode:
         typeof result.fixedCode === 'string' ? result.fixedCode : undefined,
@@ -932,24 +972,24 @@ export const verifyRepositoryFiles = async (
 
     const fixedFiles = Array.isArray(parsed.fixedFiles)
       ? parsed.fixedFiles
-        .map((file) => ({
-          path: typeof file?.path === 'string' ? file.path : '',
-          content: typeof file?.content === 'string' ? file.content : '',
-        }))
-        .filter(
-          (file) =>
-            Boolean(file.path) &&
-            Boolean(file.content) &&
-            existingPaths.has(file.path),
-        )
+          .map((file) => ({
+            path: typeof file?.path === 'string' ? file.path : '',
+            content: typeof file?.content === 'string' ? file.content : '',
+          }))
+          .filter(
+            (file) =>
+              Boolean(file.path) &&
+              Boolean(file.content) &&
+              existingPaths.has(file.path),
+          )
       : [];
 
     return {
       passed: Boolean(parsed.passed),
       issues: Array.isArray(parsed.issues)
         ? parsed.issues.filter(
-          (item): item is string => typeof item === 'string',
-        )
+            (item): item is string => typeof item === 'string',
+          )
         : [],
       fixedFiles,
     };
